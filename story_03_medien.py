@@ -8,7 +8,20 @@ def text_eingeben(aufforderung):
         print("Fehler: Die Eingabe darf nicht leer sein.")
         return ""
     return text
+    
+def isbn_eingeben(aufforderung):
+    """Fragt eine gueltige ISBN (10 oder 13 Ziffern, Bindestriche erlaubt) ab."""
+    eingabe = input(aufforderung).strip()
+    if eingabe == "":
+        print("Fehler: Die ISBN darf nicht leer sein.")
+        return ""
 
+    nur_zeichen = eingabe.replace("-", "")
+    if not nur_zeichen.isdigit() or len(nur_zeichen) not in (10, 13):
+        print("Fehler: Bitte eine gueltige ISBN mit 10 oder 13 Ziffern eingeben (z. B. 978-3551557414).")
+        return ""
+
+    return eingabe
 
 def kategorie_waehlen(daten, erlaubter_abbruch_text="Erfassung abgebrochen."):
     """Zeigt Kategorien als nummeriertes Menue an und gibt die gewaehlte Kategorie zurueck."""
@@ -45,8 +58,8 @@ def ist_ausgeliehen(daten, medien_id):
 
 def medium_erfassen(daten):
     """Erfasst ein neues Medium mit ID, Titel, Autor und vorhandener Kategorie."""
-    medien_id = text_eingeben("Medien-ID / ISBN eingeben: ")
-    if medien_id == "":
+medien_id = isbn_eingeben("Medien-ID / ISBN eingeben: ")
+if medien_id == "":
         return
     if medien_id in daten["medien"]:
         print("Fehler: Ein Medium mit dieser ISBN existiert bereits.")
